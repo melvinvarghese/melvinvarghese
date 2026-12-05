@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup 1 — Melvin Varghese, library software and web apps</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{--ink:#101418;--muted:#505a65;--bg:#fff;--surface:#f1f3f5;--line:#dfe3e8;--accent:#0b5cad;--accent-press:#084784;--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Schibsted Grotesk',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:var(--pad);top:-60px;background:var(--ink);color:#fff;padding:10px 14px;z-index:5}
+.skip:focus{top:10px}
+.screen{min-height:100svh;display:flex;flex-direction:column;padding:0 var(--pad) 32px}
+.wrap{width:100%;max-width:1320px;margin:0 auto}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;height:76px;flex-wrap:wrap}
+nav b{font-size:19px;letter-spacing:-.01em}
+nav ul{display:flex;gap:28px;list-style:none;font-size:15px;font-weight:500}
+nav ul a{background:linear-gradient(currentColor,currentColor) left bottom/0 1px no-repeat;transition:background-size .2s;padding:12px 0;display:block}
+nav ul a:hover{background-size:100% 1px}
+main{flex:1;display:flex;flex-direction:column}
+.hero{flex:1;display:flex;flex-direction:column;gap:32px}
+.head{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:48px;align-items:end;padding-top:24px}
+h1{font-size:clamp(36px,4.6vw,66px);line-height:1.04;letter-spacing:-.032em;font-weight:700;text-wrap:balance}
+.head p{font-size:18px;color:var(--muted);max-width:44ch;margin-bottom:20px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;font-weight:500;font-size:16px;transition:background .16s,transform .1s}
+.primary{background:var(--accent);color:#fff}
+.primary:hover{background:var(--accent-press)}
+.secondary{background:var(--surface)}
+.secondary:hover{background:var(--line)}
+.btn:active{transform:scale(.97)}
+.shots{flex:1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(150px,1fr));gap:16px;min-height:380px}
+.shot{position:relative;display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--surface);transition:transform .2s,box-shadow .2s}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.shot:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(16,20,24,.45)}
+.shot:hover img{transform:scale(1.025)}
+.big{grid-row:1/3}
+.enter{animation:enter .7s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.08s}.d2{animation-delay:.16s}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}}
+@media(max-width:860px){
+  .head{grid-template-columns:1fr;gap:20px}
+  .shots{grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:auto;min-height:0;flex:none}
+  .shot{aspect-ratio:16/10}.big{grid-row:auto}
+  .actions .btn{flex:1 1 100%;justify-content:center}
+  nav{height:auto;padding:14px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="screen">
+  <nav class="wrap" aria-label="Main">
+    <b>Melvin Varghese</b>
+    <ul>
+      <li><a href="#main">Projects</a></li>
+      <li><a href="https://melvinvarghese.in">Website</a></li>
+      <li><a href="https://medium.com/@melvinvarghese">Writing</a></li>
+    </ul>
+  </nav>
+  <main id="main" class="wrap">
+    <section class="hero">
+      <div class="head">
+        <h1 class="enter">I build library software and small web apps in Kerala.</h1>
+        <div class="enter d1">
+          <p>19 projects by a librarian, from an offline library system to a film diary and a word game.</p>
+          <div class="actions">
+            <a class="btn primary" href="https://github.com/melvinvarghese?tab=repositories">See all projects</a>
+            <a class="btn secondary" href="https://linkedin.com/in/melvinvarghese32">Connect on LinkedIn</a>
+          </div>
+        </div>
+      </div>
+      <div class="shots enter d2">
+        <a class="shot big" href="https://melvinvarghese.github.io/Library-Toolkit/" aria-label="Open Library Toolkit"><img src="shots/library-toolkit.png" alt="Library Toolkit: a barcode card for accession number 000184"></a>
+        <a class="shot" href="https://melvinvarghese.github.io/TaleAtlas/" aria-label="Open TaleAtlas"><img src="../assets/projects/taleatlas.jpg" alt="TaleAtlas: an illustrated tortoise and hare"></a>
+        <a class="shot" href="https://melvinvarghese.github.io/mixtape/" aria-label="Open Mixtape"><img src="shots/mixtape.png" alt="Mixtape: a music collection with a cassette cover"></a>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

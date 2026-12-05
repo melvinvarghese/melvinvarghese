@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup 3 — Melvin Varghese, things I’ve made</title>
+<style>
+:root{--ink:#1d1d1f;--muted:#5f5f66;--bg:#f5f5f7;--card:#fff;--ease-out:cubic-bezier(.23,1,.32,1);--pad:clamp(20px,6vw,88px);--cw:min(78vw,calc((100svh - 400px)*1.6),820px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:100%/1.5 system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);height:100svh;min-height:600px;display:flex;flex-direction:column;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid #0071e3;outline-offset:3px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px var(--pad);font-size:15px}
+header b{font-weight:600}
+header nav{display:flex;gap:26px}
+header nav a{padding:10px 0}
+.intro{text-align:center;padding:clamp(8px,3vh,36px) var(--pad) 0}
+h1{font-size:clamp(34px,5vw,68px);line-height:1.05;letter-spacing:-.028em;font-weight:700;text-wrap:balance}
+.intro p{margin-top:10px;font-size:clamp(17px,1.4vw,21px);color:var(--muted)}
+#viewport{flex:1;min-height:0;display:flex;align-items:center;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none}
+#viewport.dragging{cursor:grabbing}
+#track{display:flex;gap:24px;list-style:none;padding:12px calc(50vw - var(--w)/2);will-change:transform;--w:max(280px,var(--cw))}
+#track li{flex:0 0 var(--w);min-width:0}
+.card{display:block;background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 1px 2px #0000000f,0 18px 40px -24px #0000004d;transition:transform 160ms var(--ease-out)}
+.card:active{transform:scale(.975)}
+.media{aspect-ratio:16/10;background:#e8e8ed;display:flex;align-items:center;justify-content:center;font-size:clamp(60px,9vw,130px);color:#8e8e93}
+.media img{width:100%;height:100%;object-fit:cover;object-position:top center;pointer-events:none}
+.meta{padding:14px 22px 18px}
+.meta h2{font-size:21px;letter-spacing:-.012em;font-weight:600}
+.meta p{font-size:15px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{align-self:center;display:flex;align-items:center;gap:6px;margin:0 0 24px;padding:6px;border-radius:999px;background:#ffffffa8;backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 1px 0 #fff,0 8px 28px -14px #0006}
+.bar button{width:44px;height:44px;border:0;border-radius:50%;background:#0000000d;color:var(--ink);font-size:22px;cursor:pointer;transition:transform 120ms var(--ease-out)}
+.bar button:active{transform:scale(.92)}
+.bar button:disabled{opacity:.3;cursor:default}
+.bar span{min-width:92px;text-align:center;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-width:600px){:root{--cw:80vw}header nav{gap:18px}}
+@media(prefers-reduced-transparency:reduce){.bar{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(prefers-reduced-motion:reduce){.card,.bar button{transition:none}.card:active,.bar button:active{transform:none;opacity:.75}}
+</style>
+</head>
+<body>
+<header>
+  <b>Melvin Varghese</b>
+  <nav aria-label="Elsewhere"><a href="https://melvinvarghese.in">Website</a><a href="https://github.com/melvinvarghese">GitHub</a><a href="https://linkedin.com/in/melvinvarghese32">LinkedIn</a></nav>
+</header>
+<div class="intro">
+  <h1>Things I’ve made.</h1>
+  <p>Library tools, reading rooms, games and small utilities. Drag to look around.</p>
+</div>
+<main id="viewport" aria-label="Projects"><ul id="track"></ul></main>
+<div class="bar">
+  <button type="button" id="prev" aria-label="Previous project">‹</button>
+  <span id="count" aria-live="polite"></span>
+  <button type="button" id="next" aria-label="Next project">›</button>
+</div>
+<script src="projects.js"></script>
+<script>
+const viewport = document.getElementById('viewport');
+const track = document.getElementById('track');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const items = window.PROJECTS;
+
+for (const p of items) {
+  const li = document.createElement('li');
+  li.innerHTML = '<a class="card" target="_blank" rel="noopener" draggable="false"><div class="media"></div><div class="meta"><h2></h2><p></p></div></a>';
+  li.querySelector('a').href = p.url;
+  li.querySelector('h2').textContent = p.name;
+  li.querySelector('p').textContent = p.desc;
+  const media = li.querySelector('.media');
+  if (p.img) {
+    const img = new Image();
+    img.src = p.img;
+    img.alt = 'Screenshot of ' + p.name;
+    img.draggable = false;
+    media.appendChild(img);
+  } else {
+    media.textContent = p.id === 'dictionary' ? 'അ A' : '“ ”';
+  }
+  track.appendChild(li);
+}
+
+let x = 0, velocity = 0, frame = 0, index = 0;
+const step = () => track.children[0].offsetWidth + 24;
+const min = () => -(items.length - 1) * step();
+const clampX = (v) => Math.min(0, Math.max(min(), v));
+
+function render() {
+  track.style.transform = 'translate3d(' + x + 'px,0,0)';
+  index = Math.round(-clampX(x) / step());
+  document.getElementById('count').textContent = (index + 1) + ' of ' + items.length;
+  document.getElementById('prev').disabled = index === 0;
+  document.getElementById('next').disabled = index === items.length - 1;
+}
+
+const stop = () => { cancelAnimationFrame(frame); frame = 0; };
+
+// Spring in Apple's terms: damping ratio and response. Starts from the live position and velocity.
+function springTo(target, initialVelocity, ratio) {
+  stop();
+  if (reduce.matches) { x = target; velocity = 0; render(); return; }
+  const response = 0.4;
+  const k = (2 * Math.PI / response) ** 2;
+  const c = 4 * Math.PI * ratio / response;
+  velocity = initialVelocity;
+  let last = performance.now();
+  const tick = (now) => {
+    let dt = Math.min((now - last) / 1000, 0.064);
+    last = now;
+    while (dt > 0) {
+      const h = Math.min(dt, 0.004);
+      velocity += (-k * (x - target) - c * velocity) * h;
+      x += velocity * h;
+      dt -= h;
+    }
+    if (Math.abs(x - target) < 0.5 && Math.abs(velocity) < 5) { x = target; velocity = 0; render(); return; }
+    render();
+    frame = requestAnimationFrame(tick);
+  };
+  frame = requestAnimationFrame(tick);
+}
+
+const goTo = (i, instant) => {
+  const target = -Math.max(0, Math.min(items.length - 1, i)) * step();
+  if (instant) { stop(); x = target; velocity = 0; render(); } else springTo(target, velocity, 1);
+};
+
+const rubber = (over, dim) => (over * dim * 0.55) / (dim + 0.55 * Math.abs(over));
+let drag = null, suppressClick = false;
+
+viewport.addEventListener('pointerdown', (e) => {
+  if (e.button !== 0 || drag) return;
+  const wasMoving = frame !== 0;
+  stop();
+  suppressClick = wasMoving; // catching a moving track should not open a project
+  drag = { id: e.pointerId, from: e.clientX, base: x, moved: false, history: [[e.clientX, e.timeStamp]] };
+});
+
+viewport.addEventListener('pointermove', (e) => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const dx = e.clientX - drag.from;
+  if (!drag.moved) {
+    if (Math.abs(dx) < 10) return;
+    drag.moved = true;
+    viewport.setPointerCapture(e.pointerId);
+    viewport.classList.add('dragging');
+  }
+  let next = drag.base + dx;
+  if (next > 0) next = rubber(next, viewport.clientWidth);
+  else if (next < min()) next = min() + rubber(next - min(), viewport.clientWidth);
+  x = next;
+  drag.history.push([e.clientX, e.timeStamp]);
+  if (drag.history.length > 6) drag.history.shift();
+  render();
+});
+
+function release(e) {
+  if (!drag || e.pointerId !== drag.id) return;
+  const { history, moved } = drag;
+  drag = null;
+  viewport.classList.remove('dragging');
+  let v = 0;
+  const first = history.find((s) => e.timeStamp - s[1] < 120);
+  const lastSample = history[history.length - 1];
+  if (first && lastSample[1] > first[1]) v = (lastSample[0] - first[0]) / (lastSample[1] - first[1]) * 1000;
+  if (moved) suppressClick = true;
+  const projected = x + (v / 1000) * 0.99 / 0.01; // where the flick is heading
+  const target = Math.round(clampX(projected) / step()) * step();
+  springTo(target, v, Math.abs(v) > 300 ? 0.85 : 1);
+}
+viewport.addEventListener('pointerup', release);
+viewport.addEventListener('pointercancel', release);
+
+viewport.addEventListener('click', (e) => {
+  if (suppressClick && e.detail !== 0) { e.preventDefault(); e.stopPropagation(); }
+  suppressClick = false;
+}, true);
+
+let wheelTimer = 0;
+viewport.addEventListener('wheel', (e) => {
+  const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+  e.preventDefault();
+  stop();
+  x = clampX(x - delta);
+  velocity = 0;
+  render();
+  clearTimeout(wheelTimer);
+  wheelTimer = setTimeout(() => goTo(Math.round(-x / step())), 140);
+}, { passive: false });
+
+// Pointer clicks spring; keyboard actions jump with no animation.
+document.getElementById('prev').addEventListener('click', (e) => goTo(index - 1, e.detail === 0));
+document.getElementById('next').addEventListener('click', (e) => goTo(index + 1, e.detail === 0));
+addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') goTo(index - 1, true);
+  if (e.key === 'ArrowRight') goTo(index + 1, true);
+});
+track.addEventListener('focusin', (e) => {
+  if (!e.target.matches(':focus-visible')) return;
+  goTo([...track.children].indexOf(e.target.closest('li')), true);
+});
+viewport.addEventListener('scroll', () => { viewport.scrollLeft = 0; });
+addEventListener('resize', () => goTo(index, true));
+render();
+</script>
+</body>
+</html>

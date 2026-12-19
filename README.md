@@ -16,7 +16,7 @@ Based in Kerala, India. I work with books and information, and enjoy exploring t
 
 I'm a librarian by profession and a curious learner by nature. I like collecting ideas, keeping notes, discovering stories, and making small digital things that solve interesting problems.
 
-My projects often begin with a simple question: *Wouldn't it be useful if…?*
+My projects often begin with a simple question: *Wouldn't it be useful if…*
 
 ## Things I enjoy exploring
 
@@ -33,7 +33,10 @@ A selection of things I've been building and exploring:
 | Project | A little about it |
 | --- | --- |
 | [Pusthakam](https://melvinvarghese.github.io/Pusthakam/) | A fully offline library management system for every kind of library, with cataloguing, circulation, members, reports, and barcode printing. |
-| [Frame by Frame](https://melvinvarghese.github.io/letterboxd-profile-analyzer/)| Explore your Letterboxd export through a personal film diary and analytics dashboard. |
+| [Tools](https://tools.melvinvarghese.in/) | A collection of free, browser-based online tools designed to make everyday digital tasks simpler. |
+| [DDC Finder](https://melvinvarghese.github.io/ddc-number-checker/) | A browser-based Dewey Decimal Classification finder for exploring and looking up library classification numbers. |
+| [Letterboxd Analytics](https://github.com/melvinvarghese/Letterboxd-Analytics) | A personal film analytics dashboard for exploring Letterboxd data, viewing statistics, and discovering patterns in your film diary. |
+| [Frame by Frame](https://melvinvarghese.github.io/letterboxd-profile-analyzer/) | Explore your Letterboxd export through a personal film diary and analytics dashboard. |
 | [TaleAtlas](https://melvinvarghese.github.io/TaleAtlas/)  | An illustrated digital storybook featuring folktales from around the world, with 112 stories to discover. |
 | [Library Toolkit](https://melvinvarghese.github.io/Library-Toolkit/) | Free browser-based tools for librarians, including barcode generators, ISBN barcodes, and spine labels. |
 | [English–Malayalam Dictionary](https://github.com/melvinvarghese/English-to-Malayalam-Dictionary-for-Calimob) | An offline English–Malayalam dictionary packaged for the CaliMob ebook reader. |

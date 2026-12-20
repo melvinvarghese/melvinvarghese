@@ -34,13 +34,13 @@ A selection of things I've been building and exploring:
 | --- | --- |
 | [Pusthakam](https://melvinvarghese.github.io/Pusthakam/) | A fully offline library management system for every kind of library, with cataloguing, circulation, members, reports, and barcode printing. |
 | [Tools](https://tools.melvinvarghese.in/) | A collection of free, browser-based online tools designed to make everyday digital tasks simpler. |
-| [DDC Finder](https://melvinvarghese.github.io/ddc-number-checker/) | A browser-based Dewey Decimal Classification finder for exploring and looking up library classification numbers. |
+| [DDC Finder](https://ddcfinder.melvinvarghese.in/) | A browser-based Dewey Decimal Classification finder for exploring and looking up library classification numbers. |
 | [Letterboxd Analytics](https://github.com/melvinvarghese/Letterboxd-Analytics) | A personal film analytics dashboard for exploring Letterboxd data, viewing statistics, and discovering patterns in your film diary. |
 | [Frame by Frame](https://melvinvarghese.github.io/letterboxd-profile-analyzer/) | Explore your Letterboxd export through a personal film diary and analytics dashboard. |
 | [TaleAtlas](https://melvinvarghese.github.io/TaleAtlas/)  | An illustrated digital storybook featuring folktales from around the world, with 112 stories to discover. |
 | [Library Toolkit](https://melvinvarghese.github.io/Library-Toolkit/) | Free browser-based tools for librarians, including barcode generators, ISBN barcodes, and spine labels. |
 | [English–Malayalam Dictionary](https://github.com/melvinvarghese/English-to-Malayalam-Dictionary-for-Calimob) | An offline English–Malayalam dictionary packaged for the CaliMob ebook reader. |
-| [DDC Number Checker](https://melvinvarghese.github.io/ddc-number-checker/) | A browser-based Dewey Decimal Classification finder with ISBN lookups and preliminary book-number suggestions. |
+| [DDC Number Checker](https://ddcfinder.melvinvarghese.in/) | A browser-based Dewey Decimal Classification finder with ISBN lookups and preliminary book-number suggestions. |
 | [Awesome Thought Experiments](https://melvinvarghese.github.io/awesome-thought-experiments/)| A curated learning collection of thought experiments, paradoxes, puzzles, and guided reading paths. |
 | [Little Wonder](https://melvinvarghese.github.io/Little-Wonder/)  | A little daily reading room with 60 discoveries across philosophy, literature, history, nature, and science. |
 | [Feynman Learning Companion](https://melvinvarghese.github.io/Feynman-Learning-Companion/) | An AI learning companion that uses the Feynman Technique and Socratic questions to help learners explain concepts and find gaps. |
